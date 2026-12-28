@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 test.use({ storageState: { cookies: [], origins: [] } });
 test('مستر عقار يرحب بالضيف مرة في اليوم ويعرض ليلة فاضية بسعرها الفعلي', async ({ page }) => {
   await page.goto('/#guest');

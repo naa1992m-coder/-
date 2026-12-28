@@ -8,3 +8,6 @@ grant execute on function auth.uid() to anon, authenticated, service_role;
 -- كما في Supabase: الصلاحيات الافتراضية مفتوحة، وعلى الترحيل أن يغلقها
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+-- بديل Supabase Vault
+create schema vault; create table vault.decrypted_secrets (name text primary key, decrypted_secret text not null);
+insert into vault.decrypted_secrets values ('maqeel_payout', repeat('0123456789abcdef', 4));

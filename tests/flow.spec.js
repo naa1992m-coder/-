@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test.beforeEach(({ page }) => { page.on('pageerror', e => { throw e; }); });
 const user = page => page.evaluate(() => { S.user = { name: 'ناصر', phone: '551234567', role: 'guest' }; draw(); });

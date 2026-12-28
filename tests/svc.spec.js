@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 test.beforeEach(({ page }) => { page.on('pageerror', e => { throw e; }); });
 
 test('العرض الأقوى: خصم من السعر نفسه، والعدد ينقص مع الحجز ويرجع مع الإلغاء', async ({ page }) => {
