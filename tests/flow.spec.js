@@ -95,6 +95,7 @@ test('السعر المستهدف يطلب الدخول ثم يُحفظ', async 
   await page.locator('[data-a=trap]').first().click();
   await expect(page).toHaveURL(/#login/);
   await page.fill('#lp', '0551234567');
+  await page.check('#l-ok'); await page.check('#l-db');
   await page.click('[data-form=phone] .full');
   await page.fill('#lo', '1234');
   await page.fill('#ln', 'ناصر');
@@ -134,4 +135,24 @@ test('كل الشاشات تعمل ولا تتجاوز العرض', async ({ pag
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), h + ' ' + width).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test('لا يُرسل رمز الدخول قبل الموافقتين، وتُحفظ الموافقة بتاريخها', async ({ page }) => {
+  await page.goto('/#login');
+  await expect(page.locator('#l-ok')).not.toBeChecked(); await expect(page.locator('#l-db')).not.toBeChecked();
+  await page.fill('#lp', '0551234567');
+  await page.click('[data-form=phone] .full');
+  await expect(page.locator('#lpe')).toContainText('موافقتك'); await expect(page.locator('#lo')).toHaveCount(0);
+  await page.check('#l-ok');
+  await page.click('[data-form=phone] .full');
+  await expect(page.locator('#lo')).toHaveCount(0);
+  await page.check('#l-db');
+  await page.click('[data-k=host]');
+  await expect(page.locator('#l-ok')).toBeChecked(); await expect(page.locator('#l-db')).toBeChecked();
+  await page.click('[data-form=phone] .full');
+  await page.fill('#lo', '1234'); await page.fill('#ln', 'سارة');
+  await page.click('[data-form=otp] .full');
+  await expect(page).toHaveURL(/#host/);
+  expect(await page.evaluate(() => [S.user.ok.v === PVER, S.user.ok.at === today()])).toEqual([true, true]);
+  await page.goto('/#security'); await expect(page.locator('#cons')).toContainText('النسخة 1');
 });
