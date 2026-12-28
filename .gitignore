@@ -8,3 +8,4 @@ playwright-report/
 .DS_Store
 preview/
 dist/
+__pycache__/

@@ -1,0 +1,4 @@
+pyarrow>=18
+fsspec
+aiohttp
+openpyxl
