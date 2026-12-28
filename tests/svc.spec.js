@@ -9,8 +9,8 @@ test('العرض الأقوى: خصم من السعر نفسه، والعدد ي
     const o = [k.q.dis, Math.round(np(u, d) * x.pc / 100), x.used, k.q.why]; cancelB(k, 0, 'card'); return [...o, x.used, n];
   });
   expect(r[0]).toBe(r[1]); expect(r.slice(2, 5)).toEqual([1, 'العرض الأقوى', 0]); expect(r[5]).toBeGreaterThan(0);
-  const a = await page.locator('#fbar [data-cd] span:nth-child(3) b').textContent(); await page.waitForTimeout(1300);
-  expect(await page.locator('#fbar [data-cd] span:nth-child(3) b').textContent()).not.toBe(a);
+  const a = await page.locator('#fbar [data-cd] span:nth-child(3) b').textContent();
+  await expect(page.locator('#fbar [data-cd] span:nth-child(3) b')).not.toHaveText(a, { timeout: 5000 });
 });
 test('إذا نفد العرض أو انتهى يختفي ولا يبدأ من جديد', async ({ page }) => {
   await page.goto('/#guest');
