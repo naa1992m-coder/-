@@ -23,7 +23,7 @@
     "@anthropic-ai/sdk": "^1.25.0",
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0",
+    "@capacitor/ios": "^9.2.1",
     "terser": "^5.51.4"
   },
   "devDependencies": {
