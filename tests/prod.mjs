@@ -29,7 +29,7 @@ assert.match(raw, /mq1z?\./); assert.doesNotMatch(raw, /units|wallet|شاليه/
 
 /* نص خبيث في كل خانة محفوظة، ثم كل الشاشات */
 const x = await open({ serviceWorkers: 'block' });
-const src = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8').match(/<script src="[^"]+"/g).map(s => s.slice(13, -1)).map(f => readFileSync(new URL('../www/' + f, import.meta.url), 'utf8')).join('\n;');
+const src = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8').match(/<script src="[^"]+">/g).map(s => s.slice(13, -2)).map(f => readFileSync(new URL('../www/' + f, import.meta.url), 'utf8')).join('\n;');
 await x.route('**/a/*.js', r => r.fulfill({ contentType: 'text/javascript', body: src }));
 await x.route(base, async r => { const q = await r.fetch(); r.fulfill({ response: q, body: (await q.text()).replace(/integrity="[^"]+"/g, '') }); });
 await x.goto(base); await ready(x);

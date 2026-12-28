@@ -28,7 +28,7 @@ const page = (path, title, desc, img, body, data) => {
 <meta name="description" content="${E(desc)}"><meta name="robots" content="${index ? 'index,follow,max-image-preview:large' : 'noindex'}">${site ? `
 <link rel="canonical" href="${abs(path)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:image" content="${abs(`/img/${img}.webp`)}">${site ? `<meta property="og:url" content="${abs(path)}">` : ''}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/app.css">${data.map(ld).join('')}</head>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><script src="/theme.js"></script><link rel="stylesheet" href="/app.css">${data.map(ld).join('')}</head>
 <body><header><div class="w"><a class="logo" href="/" aria-label="Maqeel">${brand}</a><a class="b sm" style="margin-inline-start:auto" href="/#guest">ابحث واحجز</a></div></header><main id="app"><div class="w pad st gap">${body}</div></main><footer class="cpr"><small>© ${new Date().getFullYear()} جميع الحقوق محفوظة للانطلاقة للتجارة الإلكترونية</small></footer></body></html>
 `);
   return path;
