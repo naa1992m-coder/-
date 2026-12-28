@@ -5,7 +5,7 @@ const b64 = (p, m) => `data:${m};base64,${rd(new URL(p, www)).toString('base64')
 const BIG = ['redsea', 'alula', 'riyadh', 'uqar', 'uqar-hi'], img = {};
 for (const f of readdirSync(new URL('img/', www))) { const m = f.match(/^(.+?)(-s)?\.webp$/); if (m && (m[2] ? !BIG.includes(m[1]) || m[1] === 'uqar' : BIG.includes(m[1]))) img[m[1] === 'uqar' && m[2] ? 'uqar-s' : m[1]] = b64('img/' + f, 'image/webp'); }
 const css = rd(new URL('app.css', www), 'utf8').replace(/url\((fonts\/[^)]+)\)/g, (_, p) => `url(${b64(p, 'font/woff2')})`);
-let html = rd(new URL('index.html', www), 'utf8');
+let html = rd(new URL('index.html', www), 'utf8').replace('<script src="theme.js" data-head></script>', () => `<script>${rd(new URL('theme.js', www), 'utf8')}</script>`);
 const js = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => rd(new URL(m[1], www), 'utf8')).join('\n')
   .replace(/src="img\/\$\{n\}-s\.webp" srcset="[^"]+"/, 'src="${IMGS[n]}"').replace(/img\/\$\{n\}\.webp/g, '${IMGS[n]}')
   .replace(/img\/(uqar(?:-s|-hi)?)\.webp/g, (_, n) => `'+IMGS['${n}']+'`)
@@ -21,5 +21,5 @@ html = html.replaceAll('src="icon.svg"', () => `src="${b64('icon.svg', 'image/sv
 const left = html.match(/(src|href)="(?!data:|#|tel:|mailto:|\$|@@|https?:)[^"]{1,80}"/g);
 if (left) { console.error('External references left:', left.slice(0, 5)); process.exit(1); }
 mkdirSync(out, { recursive: true });
-writeFileSync(new URL('maqeel-preview.html', out), html);
-console.log(`preview/maqeel-preview.html ${(html.length / 1048576).toFixed(1)} MB`);
+writeFileSync(new URL('enjoy-preview.html', out), html);
+console.log(`preview/enjoy-preview.html ${(html.length / 1048576).toFixed(1)} MB`);

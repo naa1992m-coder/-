@@ -1,6 +1,6 @@
 {
-  "appId": "sa.maqeel.app",
-  "appName": "مقيل",
-  "webDir": "www",
+  "appId": "sa.enjoy.app",
+  "appName": "انجوي",
+  "webDir": "dist",
   "backgroundColor": "#2f5f8a"
 }

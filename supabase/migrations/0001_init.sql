@@ -1,4 +1,4 @@
--- مقيل: الجداول والقواعد على الخادم. تطابق www/core.js، والخادم وحده مصدر السعر والوقت.
+-- انجوي: الجداول والقواعد على الخادم. تطابق www/core.js، والخادم وحده مصدر السعر والوقت.
 -- كل كتابة على الحجوزات والمحفظة تمر عبر الدوال أدناه، ولا يملك الجوال صلاحية كتابة مباشرة.
 create extension if not exists btree_gist with schema extensions;
 create schema if not exists private;

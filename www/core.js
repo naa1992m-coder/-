@@ -34,10 +34,10 @@ const mineU=()=>S.units.filter(u=>u.host==='me'),live=()=>S.units.filter(u=>u.st
 const rvs=u=>u.rv.filter(r=>!r.hid);
 /* the rights line under every screen and dialog */
 const OWNER='للانطلاقة للتجارة الإلكترونية';
-const rights=()=>`<div class="cpr"><a href="#home" aria-label="Maqeel">${BRAND.logo()}</a><small>© ${new Date().getFullYear()} جميع الحقوق محفوظة ${OWNER}</small></div>`;
+const rights=()=>`<div class="cpr"><a href="#home" aria-label="Enjoy">${BRAND.logo()}</a><small>© ${new Date().getFullYear()} جميع الحقوق محفوظة ${OWNER}</small></div>`;
 /* writes */
 const KEY='maqeel-proto-6',OLDKEYS=['maqeel-proto-5','maqeel-proto-4','maqeel-proto-3'];let full=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));full=0}catch{if(!full){full=1;toast('امتلأت ذاكرة المتصفح، ولن تُحفظ التغييرات الجديدة')}}};
+const save=()=>sPut(JSON.stringify(S));
 const mark=()=>{undoS=JSON.stringify(S)},log=(who,t)=>{S.log.unshift({at:now(),who,t});S.log.length=Math.min(S.log.length,80)};
 const say=(b,f,t)=>(S.msgs[b]??=[]).push({f,t,at:now()});
 /* what the guest agreed to: later edits to the unit never change an existing booking */

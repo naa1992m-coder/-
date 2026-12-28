@@ -154,12 +154,48 @@ select rate as r2 from public.book(2, :'t'::date + 60, :'t'::date + 61, 1) \gset
 select pg_temp.ok(:r1 = 5 and :r2 = 6, 'العرض والطلب المقبولان يخفضان العمولة');
 select pg_temp.as_user(9); update public.app_settings set data = '{"t":{"h1":"جديد"}}'; select public.review_banner(:bn, true);
 
+-- الحماية: التشفير والسجل والحد وحارس المحادثات
+select pg_temp.as_user(2); select id as kb from public.book(1, :'t'::date + 90, :'t'::date + 91, 1) \gset
+select pg_temp.as_user(1);
+select pg_temp.fails('select public.set_payout(''SA0380000000608010167518'', ''سارة'')', 'bad_iban');
+select public.set_payout('SA03 8000 0000 6080 1016 7519', 'سارة');
+select pg_temp.ok((select last4 = '7519' and ready_at <= now() from public.my_payout()), 'المالك يحفظ الآيبان ويرى آخر أربعة أرقام');
+select pg_temp.fails('select * from private.payouts', 'permission denied');
+select pg_temp.fails('select private.payout_key()', 'permission denied');
+select pg_temp.fails('select public.reveal_payout(auth.uid(), ''أريد رؤيته'')', 'admin_only');
+select pg_temp.fails('select public.audit_check()', 'admin_only');
+select pg_temp.as_user(2); select pg_temp.ok((select count(*) = 0 from public.my_payout()), 'لا يرى الضيف حساب غيره');
+select pg_temp.as_user(9);
+select pg_temp.fails('select public.reveal_payout(''00000000-0000-0000-0000-000000000001'', '''')', 'reason_required');
+select pg_temp.ok((select iban = 'SA0380000000608010167519' and holder = 'سارة' from public.reveal_payout('00000000-0000-0000-0000-000000000001', 'صرف مستحقات ديسمبر')), 'الإدارة تكشف الآيبان للصرف بسبب مكتوب');
+select pg_temp.as_user(1); select public.set_payout('SA0380000000608010167519', 'سارة');
+select pg_temp.as_user(9); select pg_temp.fails('select public.reveal_payout(''00000000-0000-0000-0000-000000000001'', ''صرف مستحقات'')', 'not_ready');
+select pg_temp.ok(public.audit_check() is null, 'السجل المتسلسل سليم');
+reset role;
+select pg_temp.ok((select position('SA03'::bytea in iban) = 0 and position(convert_to('سارة', 'UTF8') in holder) = 0 from private.payouts), 'الآيبان والاسم مشفران داخل الجدول');
+select pg_temp.ok((select count(*) >= 3 from private.audit where what like 'payout%'), 'كل قراءة وتغيير للآيبان مسجل');
+select pg_temp.fails('update private.audit set what = ''x''', 'append_only'); select pg_temp.fails('delete from private.log', 'append_only'); select pg_temp.fails('truncate private.audit', 'append_only');
+alter table private.audit disable trigger audit_fixed; update private.audit set what = 'تلاعب' where id = 2; alter table private.audit enable trigger audit_fixed;
+set role authenticated; select pg_temp.as_user(9); select pg_temp.ok(public.audit_check() = 2, 'التلاعب بالسجل ينكشف ويحدد مكانه');
+select pg_temp.as_user(2);
+insert into public.messages (booking_id, body) values (:kb, 'حول على SA03 8000 0000 6080 1016 7519 خارج التطبيق');
+select pg_temp.ok((select body like '%محجوب%' and body not like '%6080%' from public.messages order by id desc limit 1), 'رقم الحساب يُحجب من المحادثة');
+insert into public.messages (booking_id, body) values (:kb, 'جوالي 0551234567');
+select pg_temp.ok((select body = 'جوالي (رقم محجوب)' from public.messages order by id desc limit 1), 'رقم الجوال يُحجب قبل الدفع');
+reset role; select public.record_payment(:kb, 1, (select total - wal from public.bookings where id = :kb), 'sec1'); set role authenticated; select pg_temp.as_user(2);
+insert into public.messages (booking_id, body) values (:kb, 'جوالي 0551234567');
+select pg_temp.ok((select body like '%0551234567%' from public.messages order by id desc limit 1), 'رقم الجوال مسموح بعد تأكيد الحجز');
+select pg_temp.fails('select public.flagged()', 'admin_only');
+do $$ begin for i in 1..40 loop insert into public.messages (booking_id, body) select max(booking_id), 'تكرار' from public.messages where sender = auth.uid(); end loop; raise exception 'لم يُرفض'; exception when others then if sqlerrm <> 'too_many' then raise; end if; end $$;
+select pg_temp.as_user(9); select pg_temp.ok((select string_agg(why, ';' order by id) = 'iban,offsite;phone' from public.flagged()), 'الرسالة المشبوهة تصل للإدارة');
+
 -- الزائر
 reset role; set role anon; select pg_temp.as_user(0);
 select pg_temp.ok((select count(*) = 2 from public.units), 'الزائر يتصفح');
 select pg_temp.ok((select data->'t'->>'h1' = 'جديد' from public.app_settings) and (select count(*) = 0 from public.banners), 'الزائر يقرأ الإعدادات والبنر في موعده فقط');
 select pg_temp.fails('select * from public.unit_docs', 'permission denied');
 select pg_temp.fails('select * from public.bookings', 'permission denied');
+select pg_temp.fails('select public.set_payout(''SA0380000000608010167519'', ''x y'')', 'permission denied');
 select pg_temp.fails('select public.book(1, current_date + 60, current_date + 61, 1)', 'permission denied');
 reset role;
 select pg_temp.ok((select count(*) = 0 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public','private') and c.relkind = 'r' and not relrowsecurity), 'RLS على كل جدول');

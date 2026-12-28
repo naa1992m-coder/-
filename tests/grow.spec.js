@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 test.beforeEach(async ({ page }) => { await page.goto('/#guest'); });
 const run = (page, f) => page.evaluate(f);
 

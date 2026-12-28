@@ -1,26 +1,30 @@
 {
-  "name": "maqeel-app",
-  "version": "0.7.0",
+  "name": "enjoy-app",
+  "version": "0.10.0",
   "private": true,
-  "description": "تطبيق مقيل لحجز البيوت والشاليهات",
+  "description": "تطبيق انجوي لحجز البيوت والشاليهات",
   "scripts": {
     "dev": "serve www -l 5173",
     "test": "playwright test",
     "test:db": "bash supabase/tests/run.sh",
     "android:add": "cap add android",
     "ios:add": "cap add ios",
-    "sync": "cap sync",
-    "android": "cap sync android && cap open android",
-    "ios": "cap sync ios && cap open ios",
+    "sync": "npm run build && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
     "seo": "node scripts/seo.mjs",
     "test:api": "node --test tests/api.test.mjs",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "build": "node scripts/build.mjs",
+    "test:prod": "node tests/prod.mjs",
+    "secrets": "node scripts/secrets.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0"
+    "@capacitor/ios": "^7.0.0",
+    "terser": "^5.51.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",

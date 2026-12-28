@@ -1,4 +1,4 @@
-# مقيل
+# انجوي
 
 تطبيق لحجز البيوت والشاليهات في السعودية. ينزل سعر الليلة الفاضية كل ساعة، ويحدد الضيف سعرًا يُحجز له تلقائيًا.
 
@@ -12,8 +12,11 @@ npm run dev      # http://localhost:5173
 npm test         # يحتاج أول مرة: npx playwright install chromium
 npm run test:api # خادم مستر عقار، بلا إنترنت ولا مفتاح
 npm run test:db  # يحتاج PostgreSQL على الجهاز
+npm run build    # نسخة النشر المضغوطة في dist
+npm run test:prod # يفحص dist بترويسات الحماية
+npm run secrets  # يبحث عن أسرار في الملفات
 npm run seo      # صفحات محركات البحث في www/stay
-npm run preview  # ملف واحد للمعاينة: preview/maqeel-preview.html
+npm run preview  # ملف واحد للمعاينة: preview/enjoy-preview.html
 ```
 
 رمز الدخول في المعاينة: `1234`.
@@ -25,7 +28,7 @@ npx vercel          # معاينة
 npx vercel --prod   # النسخة العامة
 ```
 
-الإعدادات في `vercel.json`. ترويسة `noindex` تمنع محركات البحث، فاحذفها منه ومن `www/index.html` عند الإطلاق.
+الإعدادات في `vercel.json`، والنشر من `dist`. الحماية وحدودها في `SECURITY.md`. ترويسة `noindex` تمنع محركات البحث، فاحذفها منه ومن `www/index.html` عند الإطلاق.
 
 ## مستر عقار
 
