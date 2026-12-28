@@ -1,36 +1,31 @@
-/* هندسة شعار مقيل: أشكال مملوءة على شبكة واحدة. ارتفاع الحرف 100، والسماكة 22 */
-const S = 22, X = 100, f = n => +n.toFixed(2);
-const rect = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z`;
-const ring = (cx, cy, R, r) => `M${f(cx - R)} ${cy}A${R} ${R} 0 1 1 ${f(cx + R)} ${cy}A${R} ${R} 0 1 1 ${f(cx - R)} ${cy}zM${f(cx - r)} ${cy}A${r} ${r} 0 1 0 ${f(cx + r)} ${cy}A${r} ${r} 0 1 0 ${f(cx - r)} ${cy}z`;
-const arch = (x, R) => { const r = R - S; return `M${f(x)} ${X}V${R}A${R} ${R} 0 0 1 ${f(x + 2 * R)} ${R}V${X}h${-S}V${R}A${r} ${r} 0 0 0 ${f(x + S)} ${R}V${X}z`; };
-const M_R = 45; // نصف قطر القوس الخارجي
-const mW = 4 * M_R - S;
-const m = x => ({ d: arch(x, M_R) + arch(x + 2 * M_R - S, M_R), w: mW, door: x + 3 * M_R - S });
-const bowl = x => ring(x + 50, 50, 50, 50 - S);
-const a = x => ({ d: bowl(x) + rect(x + 100 - S, 0, S, X), w: 100 });
-const q = x => ({ d: bowl(x) + rect(x + 100 - S, 0, S, X + 38), w: 100 });
-const l = x => ({ d: rect(x, -36, S, X + 36), w: S });
-const e = x => {
-  const R = 50, r = R - S, b = 9, cx = x + 50, t = 40 * Math.PI / 180, yo = Math.sqrt(R * R - b * b), c = Math.cos(t), s = Math.sin(t);
-  return { w: 100, d: `M${f(cx + yo)} ${50 + b}A${R} ${R} 0 1 0 ${f(cx + R * c)} ${f(50 + R * s)}L${f(cx + r * c)} ${f(50 + r * s)}A${r} ${r} 0 0 1 ${f(cx - Math.sqrt(r * r - b * b))} ${50 + b}zM${f(cx - Math.sqrt(r * r - b * b))} ${50 - b}A${r} ${r} 0 0 1 ${f(cx + Math.sqrt(r * r - b * b))} ${50 - b}z` };
-};
-// الباب المضاء: يمتد تحت الحرف نصف وحدة حتى لا يظهر خط فاصل
-const door = cx => { const r = M_R - S + .5; return `M${f(cx - r)} ${X}V${M_R}A${r} ${r} 0 0 1 ${f(cx + r)} ${M_R}V${X}z`; };
-function word() {
-  let x = 0, d = '', dr = '';
-  const gap = { ma: 17, aq: 17, qe: 17, ee: 11, el: 18 }, s = 'maqeel', g = { m, a, q, e, l };
-  [...s].forEach((c, i) => { const o = g[c](x); d += o.d; if (o.door) dr = door(o.door); x += o.w + (gap[s.slice(i, i + 2)] || 0); });
-  return { d, door: dr, w: f(x), top: -36, h: 174 };
-}
-const mark = () => { const o = m(0); return { d: o.d, door: door(o.door), w: mW, h: X }; };
-/* العمق: ضوء واحد من أعلى اليمين، وسماكة 9 وحدات، وظل ناعم. id يميز التدرجات داخل الصفحة */
-const deep = (o, tone, id, spill = false) => {
-  const T = tone === 'light' ? ['#ffffff', '#e9e3df', '#8da1b5', '#111c27'] : ['#365e87', '#294159', '#1a2c3e', '#21303f'], n = 9, layers = [];
-  for (let i = n; i > 0; i--) layers.push(`<path transform="translate(${-i} ${f(i * .8)})" d="${o.d}"/>`);
-  const c = 3 * M_R - S;
-  return `<defs><linearGradient id="${id}f" x2="0" y2="1"><stop stop-color="${T[0]}"/><stop offset="1" stop-color="${T[1]}"/></linearGradient><linearGradient id="${id}d" x2="0" y2="1"><stop stop-color="#dd9560"/><stop offset=".45" stop-color="#f2b88c"/><stop offset="1" stop-color="#ffe3cd"/></linearGradient><linearGradient id="${id}s" x2="0" y2="1"><stop stop-color="#ffd9bb" stop-opacity=".6"/><stop offset="1" stop-color="#ffd9bb" stop-opacity="0"/></linearGradient><filter id="${id}b" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>`
-    + `<path transform="translate(-12 17)" fill="${T[3]}" opacity="${tone === 'light' ? .42 : .26}" filter="url(#${id}b)" d="${o.d}"/>`
-    + (spill ? `<path fill="url(#${id}s)" d="M${c - 23} 100H${c + 23}L${c + 14} 150H${c - 66}z"/>` : '')
-    + `<path fill="url(#${id}d)" d="${o.door}"/><g fill="${T[2]}">${layers.join('')}</g><path fill="url(#${id}f)" d="${o.d}"/>`;
-};
-module.exports = { word, mark, deep };
+/* شعار انجوي: قرص مشمشي في حلقة زرقاء، وحرف e بريشة تخرج ذيلها من القرص. مرسوم على شبكة 1000، والظل المائل يتبع الحرف */
+const C = { sea: '#2f5f8a', seaL: '#4479a8', sun: '#f2b88c', sunL: '#fbd9bd', ink: '#21303f', white: '#ffffff' };
+const O = [508, 521, 452], D = [503, 521, 335];
+const E = 'M572 362C585 374 632 378 646 341C660 290 610 261 530 261C370 261 265 385 265 520C265 596 290 644 330 684C376 740 446 775 530 775C620 775 698 735 698 683C698 655 684 640 662 640C672 662 668 688 650 708C622 738 580 746 530 746C455 746 398 706 360 650C396 596 440 552 505 530C570 512 630 503 690 477C750 450 790 415 806 377L790 347C770 385 728 415 680 430C610 450 545 446 490 474C420 510 390 575 342 621C322 575 314 530 314 480C314 370 395 285 505 285C560 285 598 305 594 336C592 352 586 360 572 362Z';
+const LEAF = 'M803 377C822 345 826 305 824 270C822 235 808 219 786 219C762 219 748 240 750 270C756 262 768 260 777 268C792 282 792 318 790 347Z';
+const f = n => +n.toFixed(1), pt = p => p.map(f).join(' ');
+// خط الظل من أسفل اليسار، ويقطع ضربة الحرف السفلى
+const P = [205, 848], Q = [430, 712], side = p => (Q[0] - P[0]) * (p[1] - P[1]) - (Q[1] - P[1]) * (p[0] - P[0]);
+const mid = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const split = (b, t) => { const [p, q, r, s] = b, a = mid(p, q, t), c = mid(q, r, t), d = mid(r, s, t), e = mid(a, c, t), g = mid(c, d, t), h = mid(e, g, t); return [[p, a, e, h], [h, g, d, s]]; };
+const cut = b => { let lo = 0, hi = 1; const s0 = Math.sign(side(b[0])); for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; Math.sign(side(split(b, m)[0][3])) === s0 ? lo = m : hi = m; } return split(b, lo); };
+const cu = b => `C${pt(b[1])} ${pt(b[2])} ${pt(b[3])}`;
+const outer = cut([[330, 684], [376, 740], [446, 775], [530, 775]])[1], inner = cut([[530, 746], [455, 746], [398, 706], [360, 650]])[0];
+const hit = ([cx, cy, r]) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], x = P[0] - cx, y = P[1] - cy, a = dx * dx + dy * dy, b = 2 * (x * dx + y * dy), t = (-b - Math.sqrt(b * b - 4 * a * (x * x + y * y - r * r))) / (2 * a); return [P[0] + dx * t, P[1] + dy * t]; };
+const on = ([cx, cy, r], x, y) => { const d = Math.hypot(x - cx, y - cy); return [cx + (x - cx) * r / d, cy + (y - cy) * r / d]; };
+const o1 = hit(O), d1 = hit(D), o2 = on(O, 880, 268), d2 = on(D, 806, 377);
+const disc = ([x, y, r]) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+const RING_D = `M${pt(o1)}A452 452 0 0 0 ${pt(o2)}L${pt(d2)}A335 335 0 0 1 ${pt(d1)}z`;
+const DISC_D = `M${pt(d1)}A335 335 0 0 0 ${pt(d2)}C790 415 750 450 690 477C630 503 570 512 505 530C440 552 396 596 360 650L${pt(inner[3])}L${pt(outer[0])}z`;
+const TAIL_D = `M${pt(outer[0])}${cu(outer)}C620 775 698 735 698 683C698 655 684 640 662 640C672 662 668 688 650 708C622 738 580 746 530 746${cu(inner)}z`;
+const VB = '56 69 904 904';
+/* الشعار الملون داخل مربع VB. flat للونين فقط في الأحجام الصغيرة جدًا */
+const emblem = (flat = false) => { const a = flat ? C.sea : C.seaL, b = flat ? C.sun : C.sunL, p = (c, d) => `<path fill="${c}" d="${d}"/>`;
+  return p(a, disc(O)) + (flat ? '' : p(C.sea, RING_D)) + p(b, disc(D)) + (flat ? '' : p(C.sun, DISC_D)) + p(a, E) + (flat ? '' : p(C.sea, TAIL_D)) + p(b, LEAF); };
+/* لون واحد للأختام والحفر: الحلقة والحرف مصمتان والقرص مفرغ */
+const mono = c => `<path fill="${c}" fill-rule="evenodd" d="${disc(O)}${disc(D)}"/><path fill="${c}" d="${E}"/>`;
+/* كلمة Enjoy من Alexandria 700 محولة إلى أشكال، ارتفاع الحرف 98 */
+const TEXT = 'M9.5 1.9H86.9V22H35.1V40.8H81.9V60.8H35.1V79.8H88.3V100H9.5ZM155.2 59.3Q155.2 52.8 151.7 49Q148.2 45.3 142.3 45.3Q135.3 45.4 131.3 50.2Q127.3 55.1 127.3 62.6H121.4Q121.4 49.7 125.2 41Q129 32.2 135.9 27.8Q142.8 23.3 152.5 23.3Q160.8 23.3 167 26.8Q173.2 30.4 176.6 36.9Q179.9 43.4 179.9 52.3V100H155.2ZM102.5 24.4H127.4V100H102.5ZM181.9 107.7Q183.5 108.1 184.9 108.4Q186.3 108.7 187.8 108.7Q195.7 109 195.7 99.2V24.4H220.6V102.8Q220.6 114.7 213.3 121.5Q206 128.3 193.4 128.1Q184.2 128 177 125.2ZM208 -10.3Q213.7 -10.3 217.4 -6.6Q221.1 -2.9 221.1 2.8Q221.1 8.4 217.4 12.1Q213.7 15.9 208 15.9Q202.2 15.9 198.5 12.1Q194.8 8.4 194.8 2.8Q194.8 -2.9 198.5 -6.6Q202.2 -10.3 208 -10.3ZM272.7 23.6Q285.2 23.6 294.5 28.3Q303.8 33.1 309 41.8Q314.1 50.4 314.1 62.1Q314.1 73.7 309 82.4Q303.8 91.2 294.5 96Q285.2 100.8 272.7 100.8Q260.2 100.8 250.9 96Q241.6 91.2 236.5 82.4Q231.4 73.7 231.4 62.1Q231.4 50.4 236.5 41.8Q241.6 33.1 250.9 28.3Q260.2 23.6 272.7 23.6ZM272.7 43.3Q267.8 43.3 264.2 45.7Q260.5 48.1 258.5 52.4Q256.5 56.7 256.5 62.5Q256.5 68.2 258.5 72.5Q260.5 76.8 264.2 79.1Q267.8 81.5 272.7 81.5Q277.6 81.5 281.3 79.1Q285 76.8 287.1 72.5Q289.1 68.2 289.1 62.5Q289.1 56.7 287.1 52.4Q285 48.1 281.3 45.7Q277.6 43.3 272.7 43.3ZM366.3 107.6Q362.1 118.1 354.6 123.2Q347.2 128.3 336.6 128.3Q330.1 128.3 324.8 126.4Q319.4 124.5 314.2 120.4L324.5 103.5Q329.6 107.7 334.6 107.7Q337.7 107.7 340 106.2Q342.3 104.8 343.7 101.8L345.5 98.2L314.2 24.4H339.8L357.9 74L374 24.4H398.7Z';
+const W = 590, TOP = -36, H = 174;
+const word = (color, ring = color, m = emblem()) => `${ring ? `<circle cx="87" cy="51" r="87" fill="${ring}"/>` : ''}<svg x="${ring ? 6 : 0}" y="${ring ? -30 : -36}" width="${ring ? 162 : 174}" height="${ring ? 162 : 174}" viewBox="${VB}">${m}</svg><path fill="${color}" transform="translate(188 0)" d="${TEXT}"/>`;
+module.exports = { C, VB, W, TOP, H, emblem, mono, word };

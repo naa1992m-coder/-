@@ -34,7 +34,7 @@ const mineU=()=>S.units.filter(u=>u.host==='me'),live=()=>S.units.filter(u=>u.st
 const rvs=u=>u.rv.filter(r=>!r.hid);
 /* the rights line under every screen and dialog */
 const OWNER='للانطلاقة للتجارة الإلكترونية';
-const rights=()=>`<div class="cpr"><a href="#home" aria-label="Maqeel">${BRAND.logo()}</a><small>© ${new Date().getFullYear()} جميع الحقوق محفوظة ${OWNER}</small></div>`;
+const rights=()=>`<div class="cpr"><a href="#home" aria-label="Enjoy">${BRAND.logo()}</a><small>© ${new Date().getFullYear()} جميع الحقوق محفوظة ${OWNER}</small></div>`;
 /* writes */
 const KEY='maqeel-proto-6',OLDKEYS=['maqeel-proto-5','maqeel-proto-4','maqeel-proto-3'];let full=0;
 const save=()=>sPut(JSON.stringify(S));

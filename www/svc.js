@@ -5,7 +5,7 @@ const AMX={1:['fam','priv'],2:['priv'],3:['fam'],5:['fam','kids','priv','gen'],6
 const svcSeed=o=>{o.sg??=[];o.flg??=[];o.wt??=[];o.tix??=[];o.vote??={};o.tk??=[];o.au??=auSeed();o.qr??=[...QRD];const t=today(),m=t.slice(0,8)+'01';
 o.ex??=[{id:1,u:1,d:m,k:'util',v:310,t:'فاتورة الكهرباء (مثال)'},{id:2,u:13,d:m,k:'fix',v:240,t:'صيانة المكيف (مثال)'}];
 for(const u of o.units){const dm=/^تجريبي/.test(u.lic||'');u.mn??=1;u.ob??=[];u.sy??=[];u.xs??=(dm&&XSD[u.id]||[]).map((x,i)=>({id:i+1,n:x[0],p:x[1]}));
-u.gd??=dm?{wn:u.am.includes('wifi')?'Maqeel-Guest':'',wp:u.am.includes('wifi')?'demo-1234':'',use:'لوحة الكهرباء خلف باب المطبخ. مفتاح السخان عند مدخل دورة المياه، ويحتاج 20 دقيقة.',out:'اجمع النفايات في الحاوية الخارجية، أطفئ المكيفات، وأعد المفتاح إلى مكانه.'}:{wn:'',wp:'',use:'',out:''};
+u.gd??=dm?{wn:u.am.includes('wifi')?'Enjoy-Guest':'',wp:u.am.includes('wifi')?'demo-1234':'',use:'لوحة الكهرباء خلف باب المطبخ. مفتاح السخان عند مدخل دورة المياه، ويحتاج 20 دقيقة.',out:'اجمع النفايات في الحاوية الخارجية، أطفئ المكيفات، وأعد المفتاح إلى مكانه.'}:{wn:'',wp:'',use:'',out:''};
 if(dm&&!u.amx){u.am=[...new Set([...u.am,...(AMX[u.id]||[])])];u.amx=1}}return flashSeed(o)};
 
 /* minimum stay: never blocks selling tonight's empty night */

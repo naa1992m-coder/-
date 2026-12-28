@@ -1,8 +1,8 @@
 {
-  "name": "maqeel-app",
-  "version": "0.8.1",
+  "name": "enjoy-app",
+  "version": "0.9.0",
   "private": true,
-  "description": "تطبيق مقيل لحجز البيوت والشاليهات",
+  "description": "تطبيق انجوي لحجز البيوت والشاليهات",
   "scripts": {
     "dev": "serve www -l 5173",
     "test": "playwright test",

@@ -23,7 +23,7 @@ test('التلاعب بالبيانات ينكشف ولا يُمسح شيء', as
 test('القفل يخفي كل شيء، ولا يفتح إلا بكلمة المرور', async ({ page }) => {
   await page.goto('/#guest'); await page.evaluate(() => { S.fav = [9]; save(); }); await lockOn(page);
   expect(await page.evaluate(() => kRun('readonly', s => s.get('d')))).toBe(undefined);
-  await page.click('[data-a=lockn]'); await expect(page.locator('#lock h1')).toHaveText('مقيل مقفل');
+  await page.click('[data-a=lockn]'); await expect(page.locator('#lock h1')).toHaveText('انجوي مقفل');
   expect(await page.locator('#app').innerHTML()).toBe(''); expect(await page.evaluate(() => S === undefined)).toBe(true);
   await page.fill('#lk-p', 'خطأ خطأ'); await page.click('#lock form .b'); await expect(page.locator('#lk-e')).toContainText('غير صحيحة');
   await page.fill('#lk-p', PW.replace('77', '٧٧')); await page.click('#lock form .b'); await expect(page.locator('#lock')).toBeHidden();
@@ -37,7 +37,7 @@ test('المحاولات المتكررة تنتظر حتى مع الكلمة ا
 });
 test('الخمول يقفل، وإيقاف القفل يحتاج كلمة المرور ويبقي التشفير', async ({ page }) => {
   await lockOn(page); await page.evaluate(() => { sAct = Date.now() - 6 * 6e4; idleRun(); });
-  await expect(page.locator('#lock h1')).toHaveText('مقيل مقفل'); await page.fill('#lk-p', PW); await page.click('#lock form .b'); await expect(page.locator('#lock')).toBeHidden();
+  await expect(page.locator('#lock h1')).toHaveText('انجوي مقفل'); await page.fill('#lk-p', PW); await page.click('#lock form .b'); await expect(page.locator('#lock')).toBeHidden();
   await page.click('[data-a=lkoff]'); await page.fill('#lk-o', 'خطأ خطأ'); await page.click('#dlg form .b'); await expect(page.locator('#lk-e')).toContainText('غير صحيحة');
   await page.fill('#lk-o', PW); await page.click('#dlg form .b'); await expect(page.locator('#toast')).toContainText('توقف القفل');
   await page.reload(); await expect(page.locator('#lock')).toBeHidden(); expect(await page.evaluate(() => sealed(localStorage.getItem(KEY)))).toBe(true);

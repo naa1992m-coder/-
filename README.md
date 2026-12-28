@@ -1,4 +1,4 @@
-# مقيل
+# انجوي
 
 تطبيق لحجز البيوت والشاليهات في السعودية. ينزل سعر الليلة الفاضية كل ساعة، ويحدد الضيف سعرًا يُحجز له تلقائيًا.
 
@@ -16,7 +16,7 @@ npm run build    # نسخة النشر المضغوطة في dist
 npm run test:prod # يفحص dist بترويسات الحماية
 npm run secrets  # يبحث عن أسرار في الملفات
 npm run seo      # صفحات محركات البحث في www/stay
-npm run preview  # ملف واحد للمعاينة: preview/maqeel-preview.html
+npm run preview  # ملف واحد للمعاينة: preview/enjoy-preview.html
 ```
 
 رمز الدخول في المعاينة: `1234`.

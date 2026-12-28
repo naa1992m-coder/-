@@ -21,5 +21,5 @@ html = html.replaceAll('src="icon.svg"', () => `src="${b64('icon.svg', 'image/sv
 const left = html.match(/(src|href)="(?!data:|#|tel:|mailto:|\$|@@|https?:)[^"]{1,80}"/g);
 if (left) { console.error('External references left:', left.slice(0, 5)); process.exit(1); }
 mkdirSync(out, { recursive: true });
-writeFileSync(new URL('maqeel-preview.html', out), html);
-console.log(`preview/maqeel-preview.html ${(html.length / 1048576).toFixed(1)} MB`);
+writeFileSync(new URL('enjoy-preview.html', out), html);
+console.log(`preview/enjoy-preview.html ${(html.length / 1048576).toFixed(1)} MB`);

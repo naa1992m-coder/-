@@ -76,7 +76,7 @@ FM.txt=()=>{mark();for(const k in TXT){const v=val('tx-'+k);if(v)S.app.t[k]=v;el
 const num=(x,v)=>{v=+v;return Number.isFinite(v)?Math.max(x[2],Math.min(x[3],v)):S.cfg[x[0]]};
 FM.cfgx=()=>{mark();for(const x of CFGF)S.cfg[x[0]]=num(x,val('cx-'+x[0]));if(S.cfg.t2>S.cfg.t1)[S.cfg.t1,S.cfg.t2]=[S.cfg.t2,S.cfg.t1];setd('حُفظت القواعد',`تحديث القواعد: عمولة ${S.cfg.rate}%، رسوم ضيف ${S.cfg.gfee}%`)};
 FM.faqa=()=>{const q=val('fq-q'),a=val('fq-a');if(!q||!a)return;mark();S.app.faq.push({g:+val('fq-g'),q,a});setd('أُضيف السؤال')};A.faqx=e=>{mark();S.app.faq.splice(+e.i,1);setd('حُذف السؤال')};
-A.setx=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({maqeel:1,app:S.app,cfg:S.cfg},null,1)],{type:'application/json'}));a.download=`maqeel-settings-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)};
+A.setx=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({maqeel:1,app:S.app,cfg:S.cfg},null,1)],{type:'application/json'}));a.download=`enjoy-settings-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)};
 A.setr=()=>{mark();S.app=appSeed();S.cfg={...seed().cfg};setd('عادت الإعدادات الأصلية')};
 /* a restored file is untrusted: keep only known keys with valid values */
 function cleanSet(o){const z=appSeed(),a=o?.app||{},c={...S.cfg},str=(v,n)=>typeof v==='string'?v.slice(0,n):'',arr=(v,ok)=>Array.isArray(v)?[...new Set(v.filter(x=>ok.includes(x)))]:[];for(const x of CFGF)if(o?.cfg?.[x[0]]!==undefined)c[x[0]]=num(x,o.cfg[x[0]]);if(+o?.cfg?.goal>0)c.goal=+o.cfg.goal;
