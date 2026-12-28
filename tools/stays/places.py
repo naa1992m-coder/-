@@ -58,7 +58,7 @@ N_EST=R(r'عقار|املاك|real ?-?estate|propert(y|ies)|realty')
 def kind(name,cat,contact,conf):
     n=norm(name)
     if NOT.search(n) or cat in SKIP or len(n)<3 or not re.search(r'[a-z\u0621-\u064a]{2}',n):return None
-    if N_BACH.search(n) and cat in LEIS|EST|HOT:return'سكن عزاب'
+    if N_BACH.search(n):return'سكن عزاب'
     if N_HALL.search(n) and cat in HALL:return'قاعة مناسبات'
     if N_COMP.search(n) and cat not in HOT and (contact or cat in EST|{'lodging','rental_service','historic_site','housing_or_property_service'}):return'مجمع سكني (كمباوند)'
     if N_CHAL.search(n) and cat in LEIS:return'شاليه'
@@ -230,3 +230,11 @@ def dedupe(l):
         if r['phone'] and p in ph or any(km(r['lat'],r['lon'],a,b)<.3 for a,b in seen.get(n,[])):continue
         ph.add(p);seen.setdefault(n,[]).append((r['lat'],r['lon']));keep.append(r)
     return keep
+
+SOC=[('إنستغرام','instagram.com'),('فيسبوك','facebook.com|fb.com|fb.me'),('إكس','(^|[/.])(x|twitter)[.]com'),('سناب شات','snapchat.com'),('تيك توك','tiktok.com'),('واتساب','wa.me|whatsapp.com'),('يوتيوب','youtube.com'),('لينكدإن','linkedin.com')]
+def platform(u):return next((n for n,p in SOC if re.search(p,(u or '').lower())),'')
+def contacts(r):
+    """a website that is really a social page moves to the social column; then list what this place can be reached by"""
+    if platform(r['web']):r['soc'],r['web']=r['soc'] or r['web'],''
+    p=platform(r['soc']);r['by']=' + '.join(x for x in(r['pt'] and {'جوال':'جوال','ثابت':'هاتف ثابت','موحد':'رقم موحد'}[r['pt']],'بريد' if r['mail'] else '','موقع' if r['web'] else '',(p or 'حساب') if r['soc'] else '') if x) or 'لا يوجد'
+    r['plat']=p or ('أخرى' if r['soc'] else '');return r
