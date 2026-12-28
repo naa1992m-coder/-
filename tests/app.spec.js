@@ -8,6 +8,7 @@ test('حجز الليلة يطلب الدخول ثم يكتمل', async ({ page 
   await page.check('#c-ok');
   await page.click('[data-a=confirm]');
   await page.fill('#lp', '0551234567');
+  await page.check('#l-ok'); await page.check('#l-db');
   await page.click('[data-form=phone] .full');
   await page.fill('#lo', '1234');
   await page.fill('#ln', 'ناصر');

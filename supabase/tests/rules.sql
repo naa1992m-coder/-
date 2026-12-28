@@ -200,3 +200,15 @@ select pg_temp.fails('select public.book(1, current_date + 60, current_date + 61
 reset role;
 select pg_temp.ok((select count(*) = 0 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public','private') and c.relkind = 'r' and not relrowsecurity), 'RLS على كل جدول');
 \echo كل قواعد الخادم نجحت
+
+-- الموافقة على سياسة الخصوصية
+set role authenticated;
+select pg_temp.as_user(2);
+select public.give_consent('1'), public.give_consent('1');
+select pg_temp.ok((select count(*) = 1 from public.consents), 'الموافقة تُسجل مرة واحدة لكل نسخة');
+select pg_temp.fails('update public.consents set at = now()', 'permission denied');
+select pg_temp.fails('delete from public.consents', 'permission denied');
+select pg_temp.fails('insert into public.consents (user_id, ver) values (auth.uid(), ''2'')', 'permission denied');
+select pg_temp.as_user(3);
+select pg_temp.ok((select count(*) = 0 from public.consents), 'لا يرى أحد موافقة غيره');
+reset role;
